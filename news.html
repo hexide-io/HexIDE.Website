@@ -195,6 +195,10 @@
               <li>For add-in authors: <code>RegisterComponent</code> no longer adds a control to the toolbox, so call
                   <code>RegisterToolboxItem</code> as well. Packages made with this release's packer carry their root's
                   key, and HexIDE builds from before 0.8.0 refuse them.</li>
+              <li>RDCore for HexIDE's add-in 0.2.2 and later needs HexIDE 0.8.0. Earlier releases refuse it as untrusted,
+                  because its package now carries the root's key.</li>
+              <li>This is the last release with the 32-bit Arm Linux downloads, <code>hexide-linux-arm-*</code>. From
+                  the next release, HexIDE supports 64-bit operating systems only.</li>
             </ul>
           </div>
 
