@@ -8,16 +8,80 @@
   <link rel="self" type="application/atom+xml" href="https://hexide.io/news.xml"/>
   <link rel="alternate" type="text/html" href="https://hexide.io/news.html"/>
   <icon>https://hexide.io/assets/hexide-logo.svg</icon>
-  <updated>2026-11-30T05:44:48Z</updated>
+  <updated>2026-12-07T03:24:40Z</updated>
   <author><name>The HexIDE Authors</name><uri>https://github.com/hexide-io/HexIDE</uri></author>
   <rights>© The HexIDE Authors. MIT licensed.</rights>
+
+  <entry>
+    <title>HexIDE 0.9.0: a project from a download stays in its folder, Procedure Attributes, and twelve fixes from real-world code</title>
+    <id>https://hexide.io/news.html#v0-9-0</id>
+    <link rel="alternate" type="text/html" href="https://hexide.io/news.html#v0-9-0"/>
+    <published>2026-12-07T03:24:40Z</published>
+    <updated>2026-12-07T03:24:40Z</updated>
+    <summary>About 150 changes in a week, in the first release live-checked on all six supported platforms. A save asks before it writes outside a project's folder, Tools → Procedure Attributes is in, and twelve fixes come from running real-world code.</summary>
+    <content type="html"><![CDATA[
+<p>0.9.0 is the sixth weekly release: about 150 changes in the week since 0.8.0. It is also the first release live-checked on all six supported platforms: the Windows on Arm, Linux Arm64 and Intel Mac downloads were checked on the release draft's own files, alongside the three that CI checks.</p>
+<h3>A project from a download stays in its folder</h3>
+<p>VB6 writes a project's members wherever its project file says, so a project from a download could name <code>..\..\anything</code>, and a save rewrote that file without a word. Now the first save that would write a member, a carried file such as a README, or a group's project file outside the project's folder asks first, and names the files. A Yes is kept in your profile, never beside the project. A file that leads off this computer's own drives isn't written at all.</p>
+<p>A member, a form's companion file, a type library or a group's project that leads to another computer is no longer read, and the checks that refuse them no longer have Windows expand a short name such as <code>a~1</code>, which could connect to that computer and offer your credentials. On Linux and macOS, a pipe or a device that a project names, or that sits in its folder, is refused rather than hanging a load or a save. What F5 runs, and the program Run with VB6 last made, are now kept in your profile, so a project's sidecar can't choose them.</p>
+<h3>Procedure Attributes</h3>
+<p>Tools → Procedure Attributes is in, with VB6's whole dialog, measured against VB6 with Service Pack 6. It edits a public member's description, Help Context ID and Procedure ID, from VB6's full list or typed, along with Hide this member, User Interface Default, the property page and category, Data Binding, and Don't show in Property Browser. It asks before moving a Procedure ID or a DataField binding that another member holds. Apply writes the attributes into the open code as one undo step, and keeps the attribute data it doesn't edit.</p>
+<h3>The code window's Object and Procedure boxes</h3>
+<p>They now work as VB6's do. Choosing the form or a control in the Object box writes the stub for its default event when it has no handler, and a form's Procedure box lists all 31 of its events in VB6's order, writing each declaration as VB6 does. A new event procedure goes where VB6 would put it, among the others in name order. Down opens either list, and the code stays put until you choose. A menu offers Click, and Line and Shape controls are left out, as in VB6.</p>
+<h3>Fixes from real-world code</h3>
+<p>Twelve more findings from the research run that puts real-world projects through HexIDE, filed under the <a href="https://github.com/hexide-io/HexIDE/issues?q=label%3Acorpus">corpus</a> label, are fixed:</p>
+<ul>
+<li>a call nested in other calls' arguments no longer takes minutes to parse;</li>
+<li>day-first date literals work in <code>#Const</code> and in running code;</li>
+<li><code>And</code>, <code>Or</code> and the other logical operators handle Null at run time and in <code>#Const</code>;</li>
+<li>a chained bang access such as <code>c!x!y!z</code> reads nested Collection items;</li>
+<li>an empty <code>Do … Loop Until</code> or <code>Loop While</code> runs;</li>
+<li>a user-defined type can have scalar members named <code>Scale</code>, <code>Circle</code> and <code>PSet</code>;</li>
+<li>more single-line <code>If</code> forms run, such as an empty <code>Then</code> or <code>Else</code>;</li>
+<li>a member access can continue on the next line after its dot or bang;</li>
+<li>Enum members can have bracketed names such as <code>[_]</code> and <code>[Ver1.5]</code>;</li>
+<li>a form whose TextBox text is kept in its <code>.frx</code> can be saved;</li>
+<li>saving a project keeps a UserControl's own properties in file order;</li>
+<li>the bundled language server analyses modules of up to 1,000,000 characters.</li>
+</ul>
+<h3>Running</h3>
+<p><code>Debug.Print</code> reaches the Immediate window again: since 0.8.0, a program's output never appeared there. An error handler's <code>Resume</code> and <code>Resume Next</code> can return inside a block, keeping the branch, the loop and the <code>With</code> object. A syntax error at the start of a run shows VB6's message with the code window on its line. A VB6 system colour such as <code>&amp;H80000005&amp;</code> is the program's own, at Windows 10's values, so a Dark theme no longer restyles your program. F9 on a <code>Dim</code> inside a procedure is refused, as in VB6.</p>
+<h3>The form designer</h3>
+<p>Ctrl+arrow (Cmd+arrow on macOS) moves the selection and Shift+arrow resizes it, a pixel or a grid unit at a time, and a plain arrow selects the nearest control that way, as in VB6. The toolbox gains the FileListBox, DriveListBox and DirListBox. They can be placed, edited and saved, but a form holding one doesn't run in HexIDE's interpreter yet. Pasted controls land at the top-left of the form or container you picked, and a pasted container keeps its controls and brings the component references they need. Borderless forms draw as the client alone, AutoSize Labels fit their captions, and forms load with VB6's limit of 24 levels of nested controls.</p>
+<h3>Language servers and debug adapters</h3>
+<p>Ctrl+click (⌘+click on macOS) follows a document link a language server offers, in either editor. A carried file gets the server's highlights and Go to Definition. RDCore's language server greys the inactive <code>#If</code> branches in a <code>.rdproj</code> project's modules. Debug adapters that read the older <code>lines</code> field now stop at breakpoints, and a session ends cleanly with an adapter that never answers <code>disconnect</code>.</p>
+<h3>For add-ins and profiles</h3>
+<p>When an add-in can run a project too, the first F5 asks which runner to use and keeps the answer. Run → F5 Runs changes it. A profile can name the default runner, and an add-in's launch can read the project's <code>[HexIDE]</code> settings, such as <code>Targets=RDCore</code>. The run engine, a project type's maker and a language's editing helpers now register through public add-in API, which HexIDE grants only to the Basic provider today.</p>
+<h3>Inside: the move to HexIDE.Basic</h3>
+<p>The bundled VB6 language server is now registered by the Basic provider. A Debug build can start without the Basic provider, using <code>--no-provider</code>. Nothing you see changes. It's part of moving the interpreter and forms engine into a provider of their own.</p>
+<h3>Everything else</h3>
+<ul>
+<li><strong>Find and Replace</strong> follow a new selection in Selected Text, say "Search text is not found" when nothing matches, and Replace All asks before it wraps in Current Module and Current Procedure.</li>
+<li><strong>On Linux,</strong> HexIDE starts on an account without <code>~/.local/share</code>.</li>
+<li><strong>On Linux and macOS,</strong> a path can go through a folder with a backslash in its name.</li>
+</ul>
+<div class="callout">
+<strong>Before you upgrade</strong>
+<ul>
+<li>What F5 runs, and the program Run with VB6 last made, are no longer read from the <code>.user.hexproj</code> beside a project. F5 runs the project's default until you choose again under Run → F5 Runs, and Run with VB6 asks once more before it replaces the program it last made.</li>
+<li>The first save that writes a file outside its project's folder asks first.</li>
+<li>The 32-bit Arm Linux downloads, <code>hexide-linux-arm-*</code>, are gone. HexIDE supports 64-bit operating systems only.</li>
+<li>The Diagnostics window no longer lists or counts Hints tagged Unnecessary.</li>
+<li>Language packs and translation overrides can no longer replace brushes or other application resources.</li>
+<li>For add-in authors: a language server registered under the id <code>hexide.vb6</code>, or at its priority, is refused, and a language server or debug adapter whose add-in has no loaded package no longer starts.</li>
+</ul>
+</div>
+<h3>Still missing</h3>
+<p>Third-party controls at run time, COM and <code>Declare</code> calls, MDI forms, printing, and autosave. <a href="scope.html">The Scope page</a> has the whole list.</p>
+]]></content>
+  </entry>
 
   <entry>
     <title>HexIDE 0.8.0: the add-in packer as a download, the first fixes from real-world code, and add-ins that come out at once</title>
     <id>https://hexide.io/news.html#v0-8-0</id>
     <link rel="alternate" type="text/html" href="https://hexide.io/news.html#v0-8-0"/>
     <published>2026-11-30T05:44:48Z</published>
-    <updated>2026-11-30T05:44:48Z</updated>
+    <updated>2026-12-07T03:24:40Z</updated>
     <summary>About 170 changes in a week, and the first immutable release: the add-in packer is a download of its own, publishers request records with a form, the first fixes from running real-world code, and a disabled or revoked add-in comes out at once.</summary>
     <content type="html"><![CDATA[
 <p>0.8.0 is the fifth weekly release: about 170 changes in the week since 0.7.0. It is also the first immutable release, so once it is published its tag and its downloads can't change.</p>
