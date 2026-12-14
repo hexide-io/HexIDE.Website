@@ -58,7 +58,7 @@
       <h1 class="page-title">Where HexIDE stops.</h1>
       <p class="lede">Most projects publish what they can do. This page is the other half, because a limit you find on day
          three is a bug report, and a limit you read about on day one is a decision you can make.</p>
-      <p>It is updated with every release. This version describes 0.8.0.</p>
+      <p>It is updated with every release. This version describes 0.10.0.</p>
       <ul class="toc">
         <li><a href="#table">Where each part stands</a></li>
         <li><a href="#saving">What a save changes</a></li>
@@ -83,12 +83,14 @@
 
       <div class="matrix">
         <h3>The workbench</h3>
-        <div class="mrow"><span>Designer, toolbox, menu editor</span><span class="state s-works">Works</span><span>Fourteen controls in the toolbox, at VB6's own sizes and names. Line and the ProgressBar load from a form but aren't in the toolbox yet.</span></div>
-        <div class="mrow"><span>Controls HexIDE doesn't model</span><span class="state s-part">Partial</span><span>A third-party control, or one of Windows' common controls that doesn't run yet, shows as a labelled box where VB6 draws it, and saves unchanged. F5 refuses the form. ListView, TreeView, TabStrip, SSTab, Toolbar, StatusBar, UpDown, ImageList, FlatScrollBar, Animation, MSFlexGrid and MSComctlLib's Slider run, and MonthView runs in part.</span></div>
-        <div class="mrow"><span>UserControls and PropertyPages</span><span class="state s-part">Partial</span><span>They open in their designers and save as VB6 writes them. A UserControl placed on a form runs its own code and reads its saved properties, in part. PropertyPages don't run.</span></div>
+        <div class="mrow"><span>Designer, toolbox, menu editor</span><span class="state s-works">Works</span><span>Seventeen controls in the toolbox, at VB6's own sizes and names, the drive, folder and file lists among them. The Line control loads and runs from a form but isn't in the toolbox yet.</span></div>
+        <div class="mrow"><span>Controls HexIDE doesn't model</span><span class="state s-part">Partial</span><span>A third-party control, or one of Windows' common controls that doesn't run yet, shows as a labelled box where VB6 draws it, and saves unchanged. F5 refuses the form. ListView, TreeView, TabStrip, SSTab, Toolbar, StatusBar, UpDown, ImageList, ProgressBar, FlatScrollBar, Animation, MSFlexGrid and MSComctlLib's Slider run. MonthView, DTPicker, MaskEdBox and RichTextBox run in part, and ImageCombo doesn't run yet. A saved OLE container opens and runs while it's empty.</span></div>
+        <div class="mrow"><span>UserControls and PropertyPages</span><span class="state s-part">Partial</span><span>They open in their designers and save as VB6 writes them. A UserControl from your project works from its form's code: its Public members, its events and each instance's own state, in control arrays and nested inside another UserControl too. Inside the control, its Extender offers only <code>Name</code> so far. PropertyPages don't run.</span></div>
         <div class="mrow"><span>Object Browser and Find</span><span class="state s-part">Partial</span><span>The Object Browser is incomplete. Find searches the whole project by default, and Use Pattern Matching takes VB6's wildcards.</span></div>
-        <div class="mrow"><span>MDI forms, printing, Procedure Attributes</span><span class="state s-no">Not yet</span><span>Each is tracked as an issue. Print, Print Setup and Procedure Attributes are greyed out in the menus until they're built.</span></div>
-        <div class="mrow"><span>Autosave and crash recovery</span><span class="state s-part">Partial</span><span>Unsaved work survives a crash, and the next start offers it back. There's no autosave, so save often.</span></div>
+        <div class="mrow"><span>MDI forms</span><span class="state s-part">Partial</span><span>An MDI form opens, saves, and runs as the startup form or from your code, in a window of its own. MDI child forms, and an MDI form's own menus or controls, stop the program with a message that says so. Add MDI Form is greyed out, and an MDI form doesn't open in the designer yet.</span></div>
+        <div class="mrow"><span>Printing</span><span class="state s-no">Not yet</span><span>Print and Print Setup are greyed out in the menus, and a program that uses the <code>Printer</code> object stops with a message.</span></div>
+        <div class="mrow"><span>Procedure Attributes</span><span class="state s-part">Partial</span><span>VB6's whole dialog, measured against VB6: a member's description, Help Context ID, Procedure ID and the rest. A few details differ from VB6, and are written down.</span></div>
+        <div class="mrow"><span>Crash recovery</span><span class="state s-works">Works</span><span>Unsaved work is copied every five seconds to a private folder outside your project, and HexIDE offers it back after a crash, a killed process or a power cut. As in VB6, your project's own files are written only when you save.</span></div>
       </div>
 
       <div class="matrix">
@@ -97,7 +99,7 @@
         <div class="mrow"><span>Project files</span><span class="state s-works">Works</span><span><code>.vbp</code> files round-trip with their line order and description kept. If another program has changed a project's file since it opened, a save asks before replacing it. A <code>.vbp</code> can also be edited as text from Project Explorer.</span></div>
         <div class="mrow"><span>Encodings</span><span class="state s-works">Works</span><span>Sources are read in your ANSI code page and keep their encoding. An edit the code page can't hold is refused before anything is written.</span></div>
         <div class="mrow"><span>Your own projects</span><span class="state s-part">Partial</span><span>Anything HexIDE doesn't understand is preserved, not dropped. Preserved isn't the same as tested. See <a href="#saving">what a save changes</a>.</span></div>
-        <div class="mrow"><span>Project groups</span><span class="state s-part">Partial</span><span>Groups open and save in VB6's own format, and Make Project Group builds the projects you select. A module two projects share is still being matched to what VB6 does with both open.</span></div>
+        <div class="mrow"><span>Project groups</span><span class="state s-part">Partial</span><span>Groups open and save in VB6's own format, and Make Project Group builds the projects you select. A module two projects share keeps a copy in each, and saving one offers to update the others.</span></div>
         <div class="mrow"><span>Office documents</span><span class="state s-part">Partial</span><span>An Excel, Word or PowerPoint document's VBA project opens read-only. It can't run or be written back, and a UserForm's designer isn't shown yet.</span></div>
         <div class="mrow"><span>twinBASIC projects</span><span class="state s-part">Partial</span><span>The <code>.twin</code> sources inside a <code>.twinproj</code> can be edited and saved, and its modules renamed and deleted. Forms, folder renames and deletes, new modules and Settings stay read-only until they're measured against the twinBASIC IDE.</span></div>
       </div>
@@ -106,19 +108,19 @@
         <h3>Running your program</h3>
         <div class="mrow"><span>Forms and events</span><span class="state s-works">Works</span><span>Several forms with <code>Load</code>, <code>Show</code>, <code>vbModal</code> and <code>Unload</code>. Mouse, double-click, focus and <code>Activate</code> events fire.</span></div>
         <div class="mrow"><span>Files and settings</span><span class="state s-works">Works</span><span>Text, Random and Binary files, the filesystem statements, and <code>GetSetting</code>.</span></div>
-        <div class="mrow"><span>The language</span><span class="state s-part">Partial</span><span>Of 1,193 names, 610 run in full and 527 in part. 39 stop the program with a message naming what's missing. <a href="https://github.com/hexide-io/HexIDE/blob/v0.8.0/docs/MISSING_LANGUAGE.md">The full list</a>.</span></div>
-        <div class="mrow"><span>Wrong answers</span><span class="state s-part">Partial</span><span>None of the 1,193 names is known to give a wrong answer without an error. 17, mostly attributes, are accepted and ignored, and are listed there too.</span></div>
+        <div class="mrow"><span>The language</span><span class="state s-part">Partial</span><span>Of 1,196 names, 610 run in full and 531 in part. 39 stop the program with a message naming what's missing. <a href="https://github.com/hexide-io/HexIDE/blob/v0.10.0/docs/MISSING_LANGUAGE.md">The full list</a>.</span></div>
+        <div class="mrow"><span>Wrong answers</span><span class="state s-part">Partial</span><span>When 0.10.0 shipped, none of the 1,196 names was known to give a wrong answer without an error. Some have been found since, and every known wrong answer, in running a program or in saving it, is tracked under the <a href="https://github.com/hexide-io/HexIDE/issues?q=is%3Aissue+is%3Aopen+label%3Asilently-wrong">silently-wrong label</a>. 16 names, mostly attributes, are accepted and ignored, and the full list above names them.</span></div>
         <div class="mrow"><span>Control properties</span><span class="state s-part">Partial</span><span>A TextBox ignores <code>PasswordChar</code> and <code>Alignment</code>. The CommonDialog runs Open, Save As, Font and Color, and Printer in its basic form.</span></div>
-        <div class="mrow"><span>Windows API and COM</span><span class="state s-no">Not yet</span><span>A module with <code>Declare</code> loads, but the call fails. <code>CreateObject</code> can't start a COM object such as <code>Excel.Application</code>, and type libraries don't work.</span></div>
+        <div class="mrow"><span>Windows API and COM</span><span class="state s-no">Not yet</span><span>A module with <code>Declare</code> loads, but calling one fails with an error. <code>CreateObject</code> can't start a COM object such as <code>Excel.Application</code>.</span></div>
         <div class="mrow"><span>GoSub, On…GoTo</span><span class="state s-part">Partial</span><span><code>GoSub</code>, <code>Return</code>, and computed <code>On GoTo</code> and <code>On GoSub</code> run. A label inside a block keeps <code>GoTo</code>'s existing limits. <code>ParamArray</code> runs.</span></div>
-        <div class="mrow"><span>Screen, Printer, graphics</span><span class="state s-part">Partial</span><span><code>Shell</code> starts a program, and <code>Screen</code> and <code>LoadPicture</code> work in part. <code>Line</code>, <code>PSet</code>, <code>Circle</code>, <code>Cls</code> and <code>Point</code> work on forms and PictureBoxes, which raise Paint and take <code>Refresh</code>, but thick lines, arcs and sectors don't yet. <code>SavePicture</code> writes the formats VB6 was measured writing. The <code>Printer</code> object and <code>SendKeys</code> don't.</span></div>
+        <div class="mrow"><span>Screen, Printer, graphics</span><span class="state s-part">Partial</span><span><code>Shell</code> starts a program, and <code>Screen</code> works, all but its <code>MouseIcon</code>. <code>LoadPicture</code> works in part, and reads cursors and placeable metafiles too, though a metafile doesn't draw yet. <code>Line</code>, <code>PSet</code>, <code>Circle</code>, <code>Cls</code> and <code>Point</code> work on forms and PictureBoxes, which raise Paint and take <code>Refresh</code>, but thick lines, arcs and sectors don't yet. <code>SavePicture</code> writes the formats VB6 was measured writing. The <code>Printer</code> object and <code>SendKeys</code> don't.</span></div>
       </div>
 
       <div class="matrix">
         <h3>Debugging and making</h3>
-        <div class="mrow"><span>The debugger</span><span class="state s-works">Works</span><span>Breakpoints, stepping, Locals, Watches, the Call Stack and an Immediate window that evaluates. Debug on an unhandled error breaks on the statement, and Error Trapping offers VB6's three settings. A breakpoint's condition decides whether it stops.</span></div>
+        <div class="mrow"><span>The debugger</span><span class="state s-works">Works</span><span>Breakpoints, stepping, Locals, Watches, the Call Stack and an Immediate window that evaluates and assigns, though it doesn't call your own procedures yet. Debug on an unhandled error breaks on the statement, and Error Trapping offers VB6's three settings. A breakpoint's condition decides whether it stops.</span></div>
         <div class="mrow"><span>Outside debug adapters</span><span class="state s-works">Works</span><span>Run, Start External Debug Session drives a debug adapter you supply. One that supports them takes breakpoint conditions and Set Next Statement.</span></div>
-        <div class="mrow"><span>Make EXE</span><span class="state s-part">Partial</span><span>Builds a program that needs neither HexIDE nor .NET. A made program stops silently on a run-time error, and made programs on macOS are untested.</span></div>
+        <div class="mrow"><span>Make EXE</span><span class="state s-part">Partial</span><span>Builds a program that needs neither HexIDE nor .NET. An unhandled run-time error shows the program's name and a warning, then ends it. Made programs on macOS aren't verified yet.</span></div>
         <div class="mrow"><span>Making with VB6</span><span class="state s-works">Works</span><span>On Windows with VB6 installed, HexIDE drives the real compiler.</span></div>
       </div>
 
@@ -143,6 +145,11 @@
         <p><strong>All 22 now survive a save byte for byte.</strong> What follows is what's left.</p>
       </div>
       <dl class="walls">
+        <div><dt>What you didn't change stays as it was</dt>
+          <dd>Save Project leaves a form or module you didn't change alone, bytes and modification time included.</dd></div>
+        <div><dt>Nothing is written outside the project's folder unasked</dt>
+          <dd>The first save that would write a file outside the project's folder asks first, and names the files. A file
+            that leads off this computer's own drives isn't written at all.</dd></div>
         <div><dt>A form HexIDE can't reproduce won't save</dt>
           <dd>If a form carries something HexIDE can't write back, it opens read-only and Save declines, rather than putting
             a lossy copy over your original.</dd></div>
