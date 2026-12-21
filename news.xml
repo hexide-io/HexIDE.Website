@@ -8,7 +8,7 @@
   <link rel="self" type="application/atom+xml" href="https://hexide.io/news.xml"/>
   <link rel="alternate" type="text/html" href="https://hexide.io/news.html"/>
   <icon>https://hexide.io/assets/hexide-logo.svg</icon>
-  <updated>2026-12-21T00:00:00Z</updated>
+  <updated>2026-12-21T05:05:09Z</updated>
   <author><name>The HexIDE Authors</name><uri>https://github.com/hexide-io/HexIDE</uri></author>
   <rights>© The HexIDE Authors. MIT licensed.</rights>
 
@@ -16,8 +16,8 @@
     <title>HexIDE 0.11.0: printing to PDF, MDI child forms that run, and Toolbars on running forms</title>
     <id>https://hexide.io/news.html#v0-11-0</id>
     <link rel="alternate" type="text/html" href="https://hexide.io/news.html#v0-11-0"/>
-    <published>2026-12-21T00:00:00Z</published>
-    <updated>2026-12-21T00:00:00Z</updated>
+    <published>2026-12-21T05:05:09Z</published>
+    <updated>2026-12-21T05:05:09Z</updated>
     <summary>About 125 changes in a week. Programs can print to PDF, MDI child forms run inside their parent, and Toolbars work on running forms.</summary>
     <content type="html"><![CDATA[
 <p>0.11.0 is the eighth weekly release: about 125 changes in the week since 0.10.0.</p>
