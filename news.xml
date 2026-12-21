@@ -8,9 +8,83 @@
   <link rel="self" type="application/atom+xml" href="https://hexide.io/news.xml"/>
   <link rel="alternate" type="text/html" href="https://hexide.io/news.html"/>
   <icon>https://hexide.io/assets/hexide-logo.svg</icon>
-  <updated>2026-12-14T05:10:02Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>The HexIDE Authors</name><uri>https://github.com/hexide-io/HexIDE</uri></author>
   <rights>© The HexIDE Authors. MIT licensed.</rights>
+
+  <entry>
+    <title>HexIDE 0.11.0: printing to PDF, MDI child forms that run, and Toolbars on running forms</title>
+    <id>https://hexide.io/news.html#v0-11-0</id>
+    <link rel="alternate" type="text/html" href="https://hexide.io/news.html#v0-11-0"/>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>About 125 changes in a week. Programs can print to PDF, MDI child forms run inside their parent, and Toolbars work on running forms.</summary>
+    <content type="html"><![CDATA[
+<p>0.11.0 is the eighth weekly release: about 125 changes in the week since 0.10.0.</p>
+<h3>Programs can print</h3>
+<ul>
+<li><strong><code>Printer</code> and <code>Printers</code></strong> work in a running program. There is one PDF device, with VB6's measured defaults, ten paper sizes and portrait or landscape orientation, which can change between pages. <code>Print</code>, <code>NewPage</code>, <code>EndDoc</code> and <code>KillDoc</code> work, and so do lines, boxes and points, scale, pen and fill.</li>
+<li><strong>Run in the IDE, each document is saved as a PDF</strong> in <code>Printouts</code> in your Documents folder, named for the program and the time. A bar above the status bar lists the run's documents, with Open and Show in folder, and doesn't take focus from the program. Options → Environment → General can choose another folder on this computer.</li>
+<li><strong>File → Print writes your code to a PDF.</strong> The PDFs are smaller, and Print says when it used a fallback font for characters the code font lacks.</li>
+</ul>
+<h3>MDI forms, children included</h3>
+<ul>
+<li><strong>MDI child forms run inside their parent window.</strong> They cascade, and can be activated, moved, minimised, restored and closed. A project can start on a child, <code>AutoShowChildren</code> is honoured, and showing a child brings its hidden parent back.</li>
+<li><strong>The parent's own furniture runs:</strong> a menu bar, and a WindowList menu that lists and activates the children; PictureBoxes, Toolbars and a StatusBar aligned to its edges, stacked as saved, with intrinsic controls inside the PictureBoxes; Timer, CommonDialog and ImageList; and <code>ScrollBars = False</code>.</li>
+<li><strong>Children can draw</strong>, from <code>Form_Load</code> on, and their <code>AutoRedraw</code> drawing survives a minimise.</li>
+<li><strong>A project still opens</strong> when an MDI form's <code>.frx</code> is missing or lacks a record, with each affected property named and the form read-only.</li>
+</ul>
+<h3>Toolbars on running forms</h3>
+<p>MSComctlLib Toolbars run on ordinary and MDI forms. Aligned bars follow the form's width; unaligned bars keep their saved bounds, and left and right bars keep their width and follow the form's height. A top bar can hold a ComboBox or another supported control, and saved Toolbar arrays load. Their geometry reads back as VB6's: heights, button sizes, wrapping at separators and placeholders, and VB6's rounding.</p>
+<h3>Running and debugging, as VB6 compiles</h3>
+<ul>
+<li><strong>Start With Full Compile (Ctrl+F5) compiles the whole project first.</strong> A procedure that doesn't parse, anywhere, stops the start and opens at its line, including one in a form nothing shows.</li>
+<li><strong>F5 runs up to a broken procedure</strong>, as VB6 does with Compile On Demand. When the error comes, fix the procedure and carry on, with the arguments already evaluated and no reset.</li>
+<li><strong>Forms get their own key events when no control has focus</strong>, on modal forms and MDI children too, and Escape closing a form's menu gives focus back to the control that had it.</li>
+</ul>
+<h3>Fixes from real-world code</h3>
+<p>Large modules parse quickly again. A module with many calls, or many list reads such as <code>Lst.List(i)</code>, could take seconds to parse in the editor and before F5; calls had slowed down in 0.9.0. Both now take milliseconds. Among the language fixes:</p>
+<ul>
+<li>a project's own name can qualify calls and assignments, as in <code>Project1.Module2.Value = 11</code>;</li>
+<li>bracketed bang keys can hold spaces, <code>#</code> and punctuation, as in <code>rs![Item #]</code>;</li>
+<li>array elements and Type fields work as file numbers and as <code>For</code> counters, inside <code>With</code> too;</li>
+<li><code>Len</code> gives a Type field's declared size, and ByRef reaches indexed Type fields;</li>
+<li>Private and Friend members are enforced on class instances;</li>
+<li>an array too big to hold raises Out of memory before it's allocated, and deep recursion goes further before error 28;</li>
+<li>the financial functions handle long schedules and more edge cases;</li>
+<li>on Windows, <code>FontName</code> takes every font <code>Screen.Fonts</code> lists.</li>
+</ul>
+<h3>Security</h3>
+<ul>
+<li><strong>Links to other computers, on Linux and macOS.</strong> Opening a project, saving, syncing a source folder and a profile's file references no longer follow a link in a project folder to an automounted network path, which made the computer contact that host.</li>
+<li><strong>A member's folder that becomes a link to another computer</strong> is no longer followed in more places, among them Add File, crash recovery, Find, a language server's workspace file and an external debug session. On Windows, following one could offer that computer your sign-in.</li>
+<li><strong>Shared protocol captures keep less.</strong> Unarmed, a capture keeps only a connection's handshake, never a document's text. A server's configured settings and a debug session's launch configuration are replaced by made-up names in anything you share.</li>
+<li><strong>Code from outside this computer.</strong> Make with VB6 now asks before building it, and starting an external debug session asks about the loaded projects' files too.</li>
+<li><strong>The add-in consent dialog</strong> says what full access allows, and its verdict and fingerprint no longer run off the edge.</li>
+</ul>
+<h3>Everything else</h3>
+<ul>
+<li><strong>Automation groundwork.</strong> <code>--automation</code> and a setting under Options → Environment → General open a pipe that only you can reach. The status bar shows it, and Stop Automation ends it.</li>
+<li><strong>The designer:</strong> a TextBox can be made multi-line, opening a form keeps its controls' saved positions and sizes, and unreadable <code>.frx</code> properties show as <code>(binary)</code>.</li>
+<li><strong>High contrast:</strong> disabled captions are easier to read in both high-contrast themes.</li>
+<li><strong>twinBASIC:</strong> a synced source folder can be adopted across Windows, Linux and macOS.</li>
+<li><strong>For add-in authors:</strong> a toolchain can say whether it builds from the project in place or from a packaged copy (<code>IProjectToolchain.BuildInput</code>), and a run engine can be asked to compile everything first (<code>IRunEngine.Prepare</code>).</li>
+</ul>
+<div class="callout">
+<strong>Before you upgrade</strong>
+<ul>
+<li>Ctrl+F5 now refuses to start when any procedure in the project doesn't parse. F5 runs until that procedure is called.</li>
+<li>Make with VB6 asks before building a project whose code came from outside this computer.</li>
+<li>File → Make refuses a program name ending in <code>.dll</code>.</li>
+<li><code>As New</code> waits until the object's first use, so a missing class is reported there.</li>
+</ul>
+</div>
+<h3>Known issues</h3>
+<p>An ActiveX or other carried control placed inside a PictureBox or Frame is drawn on the form, outside its container (<a href="https://github.com/hexide-io/HexIDE/issues/7504">#7504</a>).</p>
+<h3>Still missing</h3>
+<p>Third-party controls at run time, COM and <code>Declare</code> calls, parts of MDI forms (ActiveX and third-party controls on them, and some docked layouts), and printing from a made program. <a href="scope.html">The Scope page</a> has the whole list.</p>
+]]></content>
+  </entry>
 
   <entry>
     <title>HexIDE 0.10.0: project UserControls that work from their forms, MDI forms that run, and saves that leave untouched files alone</title>
