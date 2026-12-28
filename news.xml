@@ -8,7 +8,7 @@
   <link rel="self" type="application/atom+xml" href="https://hexide.io/news.xml"/>
   <link rel="alternate" type="text/html" href="https://hexide.io/news.html"/>
   <icon>https://hexide.io/assets/hexide-logo.svg</icon>
-  <updated>@@PUBLISHED@@</updated>
+  <updated>2026-12-28T14:00:02Z</updated>
   <author><name>The HexIDE Authors</name><uri>https://github.com/hexide-io/HexIDE</uri></author>
   <rights>© The HexIDE Authors. MIT licensed.</rights>
 
@@ -16,8 +16,8 @@
     <title>HexIDE 0.12.0: security fixes, saves that change only what you edited, and a retro look</title>
     <id>https://hexide.io/news.html#v0-12-0</id>
     <link rel="alternate" type="text/html" href="https://hexide.io/news.html#v0-12-0"/>
-    <published>@@PUBLISHED@@</published>
-    <updated>@@PUBLISHED@@</updated>
+    <published>2026-12-28T14:00:02Z</published>
+    <updated>2026-12-28T14:00:02Z</updated>
     <summary>About 380 changes in a week. It closes several security holes, so please update. A save changes only the lines you edited, made programs find what they saved, and there's a retro look.</summary>
     <content type="html"><![CDATA[
 <p>0.12.0 is the ninth weekly release: about 380 changes in the week since 0.11.0. <strong>Please update, even if nothing else here interests you:</strong> it closes several security holes.</p>
