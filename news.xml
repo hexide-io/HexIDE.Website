@@ -8,9 +8,78 @@
   <link rel="self" type="application/atom+xml" href="https://hexide.io/news.xml"/>
   <link rel="alternate" type="text/html" href="https://hexide.io/news.html"/>
   <icon>https://hexide.io/assets/hexide-logo.svg</icon>
-  <updated>2026-12-21T05:05:09Z</updated>
+  <updated>@@PUBLISHED@@</updated>
   <author><name>The HexIDE Authors</name><uri>https://github.com/hexide-io/HexIDE</uri></author>
   <rights>© The HexIDE Authors. MIT licensed.</rights>
+
+  <entry>
+    <title>HexIDE 0.12.0: security fixes, saves that change only what you edited, and a retro look</title>
+    <id>https://hexide.io/news.html#v0-12-0</id>
+    <link rel="alternate" type="text/html" href="https://hexide.io/news.html#v0-12-0"/>
+    <published>@@PUBLISHED@@</published>
+    <updated>@@PUBLISHED@@</updated>
+    <summary>About 380 changes in a week. It closes several security holes, so please update. A save changes only the lines you edited, made programs find what they saved, and there's a retro look.</summary>
+    <content type="html"><![CDATA[
+<p>0.12.0 is the ninth weekly release: about 380 changes in the week since 0.11.0. <strong>Please update, even if nothing else here interests you:</strong> it closes several security holes.</p>
+<h3>Security: who needs to do more than update</h3>
+<p>Updating is all most people need to do. The table at the top of <a href="https://github.com/hexide-io/HexIDE/releases/tag/v0.12.0">the release notes</a> says who should look at something as well, and what each fault was. Look there if you:</p>
+<ul>
+<li>used HexIDE to make or start somebody else's project with VB6, or to make somebody else's project group;</li>
+<li>changed the service AI Chat uses, or used it while a proxy or another service's key was set;</li>
+<li>gave somebody a program made with File → Make: make it again with 0.12.0, and give them the new one;</li>
+<li>added a language server that starts from a <code>.cmd</code> or <code>.bat</code>, or gave one the project's folder;</li>
+<li>gave a language server a password or key, and shared a log, a protocol export or a server card: change that password or key;</li>
+<li>started HexIDE with somebody else's profile (<code>--profile</code>);</li>
+<li>closed a project's files to other accounts on the same computer.</li>
+</ul>
+<h3>Your work is safer</h3>
+<ul>
+<li><strong>A save changes only the lines you edited,</strong> as in VB6. HexIDE used to tidy the whole file each time. Format on Save is now off, unless your settings already have it on.</li>
+<li><strong>What you're still typing in the Properties window is saved</strong>, and closing a changed README or other text file asks first.</li>
+<li><strong>HexIDE says so when a file can't be saved</strong>, with the file and the reason, and your changes stay open.</li>
+<li><strong>A save asks first if another program has changed a form or module</strong> since HexIDE read it. Switching git branches and back no longer throws unsaved edits away.</li>
+<li><strong>On Windows, Ctrl+Break pauses a program stuck in a loop</strong> that never calls <code>DoEvents</code>. HexIDE used to freeze.</li>
+</ul>
+<h3>In the IDE</h3>
+<ul>
+<li><strong>A retro look</strong>, with two new themes, Classic 2000 and Classic 95. Choose Retro under Tools → Options → Environment → Look; it changes when you next start HexIDE.</li>
+<li><strong>Make and start with the compiler you pick</strong>, under Run → Start Once With or Run → F5 Runs. HexIDE remembers it for the project.</li>
+<li><strong>Cut, Copy, Paste, Undo and Redo on the main toolbar work</strong>, double-clicking a form opens its code, and a control you cut and paste keeps its name.</li>
+<li><strong>A watch on a local variable shows its value</strong>, and the procedure list and the Outline fill in by themselves.</li>
+<li><strong>Ctrl+. opens the quick fixes</strong> for the line your caret is on, where a language server offers some.</li>
+</ul>
+<h3>In your programs</h3>
+<ul>
+<li><strong>A made program finds what it saved beside itself</strong>, brings its resource file along, and can ask to save before Windows shuts down. Make yours again to get this.</li>
+<li><strong><code>Len(Text1)</code> is the length of the text.</strong> <code>CCur("£12.50")</code> is a number where £ is your currency, <code>Array</code> starts at 1 under <code>Option Base 1</code>, and a call after a colon runs. Each was measured against the real VB6 compiler.</li>
+<li><strong><code>Validate</code> and <code>Refresh</code> run</strong>, access keys and open menus take letters, and clicks and focus events come in VB6's order.</li>
+<li><strong>A class can listen to a form</strong> with <code>WithEvents</code>, so one that resizes a form's controls works.</li>
+<li><strong>MDI forms</strong> run child menus in the main menu bar, and children can be moved, sized, hidden and shown.</li>
+</ul>
+<div class="callout">
+<strong>Before you upgrade</strong>
+<ul>
+<li><strong>Add-ins signed for earlier versions need a new package from their publisher.</strong> HexIDE 0.12.0 won't load the old one, and shows it as Untrusted under Tools → Options → Add-Ins. AI Chat comes with HexIDE and is already updated.</li>
+<li><strong>On a Mac, updating removes the add-ins you installed yourself.</strong> Make a note of which ones you have, and install each again from its new package (<a href="https://github.com/hexide-io/HexIDE/issues/8605">#8605</a>).</li>
+<li><strong>0.11.0 and earlier can't hear of a withdrawn add-in any more.</strong> The list of withdrawn add-ins is signed with a new key from this release on. No add-in has been withdrawn so far.</li>
+<li><strong><code>Kill</code> with a folder and no file name deleted the files in that folder</strong> in 0.3.0 to 0.11.0. It's error 53 now, as in VB6. If one of your programs builds a path like that, look at the folder.</li>
+<li>Some code that ran now raises an error, because it does in VB6, such as error 438 for a member a class doesn't have, through an <code>Object</code>.</li>
+</ul>
+</div>
+<h3>Known issues</h3>
+<ul>
+<li>A project with a control HexIDE doesn't have opens with an alarming message. The project is fine, but can't run in HexIDE yet (<a href="https://github.com/hexide-io/HexIDE/issues/8706">#8706</a>).</li>
+<li>A made program is two files, such as <code>Book.exe</code> and <code>Book.dll</code>. Copy both, and don't rename them (<a href="https://github.com/hexide-io/HexIDE/issues/8319">#8319</a>).</li>
+<li>HexIDE turns Unix line ends into Windows ones when it saves (<a href="https://github.com/hexide-io/HexIDE/issues/8336">#8336</a>).</li>
+<li>A password box shows the password, because HexIDE doesn't know <code>PasswordChar</code> yet (<a href="https://github.com/hexide-io/HexIDE/issues/8898">#8898</a>).</li>
+<li>Some things in an MSFlexGrid end the program, such as Page Down near its end or <code>Redraw = False</code> (<a href="https://github.com/hexide-io/HexIDE/issues/9035">#9035</a>), (<a href="https://github.com/hexide-io/HexIDE/issues/9046">#9046</a>).</li>
+<li>On a Mac, two projects of a group can lose an edit in a file they share, if they write its name with different capitals. Write it the same way in both <code>.vbp</code> files.</li>
+</ul>
+<p><a href="https://github.com/hexide-io/HexIDE/releases/tag/v0.12.0">The release notes</a> have the rest, with a way round most of them.</p>
+<h3>Still missing</h3>
+<p>Third-party controls at run time, COM and <code>Declare</code> calls, parts of MDI forms, and saving a printed document from a made program. <a href="https://hexide.io/scope.html">The Scope page</a> has the longer list.</p>
+    ]]></content>
+  </entry>
 
   <entry>
     <title>HexIDE 0.11.0: printing to PDF, MDI child forms that run, and Toolbars on running forms</title>
